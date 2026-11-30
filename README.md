@@ -10,14 +10,15 @@ Prerequisite: Node.js 18 or newer. No package installation is required.
 npm start
 ```
 
-Open `http://localhost:3000`. Click **Start live stream** to produce one synthetic wearable observation every 2 seconds. Select **Export FHIR bundle** to inspect and download the current measurement set.
+Open `http://localhost:3000`. Click **Start live stream** to produce one synthetic wearable observation every 2 seconds. For a dependable class demonstration, use **Trigger high-priority scenario**; it loads a documented synthetic pattern that crosses the review threshold. Select **Export FHIR bundle** to inspect and download the current measurement set.
 
 ## Demo flow
 
 1. Start the live stream and watch the heart-rate, SpO2, and activity cards update.
-2. Open the Risk Assessment panel; it shows the predicted 24-hour review priority and the main contributing factors.
-3. Toggle the clinical alert acknowledgement. The interface preserves the audit event locally for this browser session.
-4. Export the FHIR Bundle. The JSON represents a `Patient`, `Device`, `Observation` resources, and a `RiskAssessment` in one transaction bundle.
+2. Trigger the high-priority scenario to show a deterministic alert and factor explanation.
+3. Open the Risk Assessment panel; it shows the predicted 24-hour review priority and the main contributing factors.
+4. Toggle the clinical alert acknowledgement. The interface preserves the audit event locally for this browser session.
+5. Show the embedded FHIR preview, then export the bundle. The JSON represents a `Patient`, `Device`, `Observation` resources, and a `RiskAssessment` in one transaction bundle.
 
 ## Architecture
 
@@ -47,6 +48,23 @@ public/styles.css       Responsive user interface
 public/app.js           Simulator, model, FHIR export, dashboard behavior
 docs/                   Final report and presentation materials
 ```
+
+## Submission and presentation assets
+
+- `docs/LIVE_DEMO_RUNBOOK.md` — minute-by-minute live demo, fallback steps, and safety wording.
+- `docs/ARCHITECTURE.md` — code-walkthrough map and production boundary.
+- `docs/MODEL_CARD.md` — intended use, inputs, evaluation, limitations, and safeguards.
+- `docs/fhir-example.json` — readable FHIR R4 example for a live walkthrough.
+- `docs/CardioWatch_AI_Final_Report.pdf` and `.docx` — final report.
+- `docs/CardioWatch_AI_Final_Presentation_Enhanced.pptx` — enhanced 13-slide, 15–20 minute presentation deck.
+
+## Verification
+
+```bash
+npm test
+```
+
+The small contract test checks that the live-demo scenario and essential FHIR resource/LOINC mappings remain present in the application source.
 
 ## Evaluation notes
 

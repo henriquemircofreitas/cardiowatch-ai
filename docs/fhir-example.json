@@ -1,0 +1,11 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    { "resource": { "resourceType": "Patient", "id": "patient-jordan-lee", "name": [{ "text": "Jordan Lee" }] } },
+    { "resource": { "resourceType": "Device", "id": "CW-1007", "manufacturer": "CardioWatch" } },
+    { "resource": { "resourceType": "Observation", "status": "final", "code": { "coding": [{ "system": "http://loinc.org", "code": "8867-4", "display": "Heart rate" }] }, "valueQuantity": { "value": 112, "unit": "beats/minute" } } },
+    { "resource": { "resourceType": "Observation", "status": "final", "code": { "coding": [{ "system": "http://loinc.org", "code": "59408-5", "display": "Oxygen saturation" }] }, "valueQuantity": { "value": 92.4, "unit": "%" } } },
+    { "resource": { "resourceType": "RiskAssessment", "status": "final", "prediction": [{ "outcome": { "text": "Illustrative 24-hour review priority" }, "qualitativeRisk": { "text": "High priority" } }], "note": [{ "text": "Educational model output. Not clinically validated." }] } }
+  ]
+}

@@ -13,6 +13,12 @@ function simulate() {
   observation = { id: `obs-${Date.now()}`, timestamp: new Date().toISOString(), heartRate: hr, spo2, steps, quality: 'Valid' };
   acknowledged = false; render();
 }
+function highPriorityScenario() {
+  observation = { id: `scenario-${Date.now()}`, timestamp: new Date().toISOString(), heartRate: 112, spo2: 92.4, steps: 980, quality: 'Valid' };
+  acknowledged = false;
+  render();
+  el('status').textContent = 'High-priority synthetic scenario loaded for live demonstration';
+}
 function risk(o) {
   const hrDeviation = Math.max(0, o.heartRate - baseline.hr);
   const spo2Deficit = Math.max(0, baseline.spo2 - o.spo2);
@@ -41,6 +47,7 @@ function render() {
   el('alertTitle').textContent = high ? 'High-priority review' : medium ? 'Routine review suggested' : 'No active alert';
   el('alertText').textContent = high ? 'The score crossed the demonstration threshold. A qualified clinician must assess context, symptoms, and sensor quality.' : medium ? 'Observe subsequent readings and assess context before escalation.' : 'The latest synthetic reading remains below the demonstration threshold.';
   el('ack').disabled = !high; el('ackState').textContent = acknowledged ? 'Acknowledged locally' : '';
+  el('fhirPreview').textContent = JSON.stringify(fhirBundle(), null, 2);
 }
 function fhirBundle() {
   if (!observation) simulate(); const r = risk(observation), now = observation.timestamp;
@@ -55,5 +62,6 @@ function fhirBundle() {
 }
 el('stream').addEventListener('click', () => { if (timer) { clearInterval(timer); timer=null; el('stream').textContent='Start live stream'; el('status').textContent='Stream paused'; } else { simulate(); timer=setInterval(simulate,2000); el('stream').textContent='Pause live stream'; el('status').textContent='Synthetic observation every 2 seconds'; } });
 el('ack').addEventListener('click', () => { acknowledged=true; render(); });
+el('scenario').addEventListener('click', highPriorityScenario);
 el('export').addEventListener('click', () => { const blob=new Blob([JSON.stringify(fhirBundle(),null,2)],{type:'application/fhir+json'}), link=document.createElement('a'); link.href=URL.createObjectURL(blob); link.download='cardiowatch-fhir-bundle.json'; link.click(); URL.revokeObjectURL(link.href); });
 simulate();
