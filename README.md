@@ -58,7 +58,10 @@ docs/                   Final report and presentation materials
 - `docs/CardioWatch_AI_Final_Report.pdf` and `.docx` — final report.
 - `docs/CardioWatch_AI_Final_Presentation_Enhanced.pptx` — enhanced 13-slide, 15–20 minute presentation deck.
 - `docs/CardioWatch_AI_Final_Report_8_Slides_13_Minutes.pptx` — final 8-slide deck timed for 13 minutes.
+- `docs/CardioWatch_AI_Final_Report_8_Slides_13_Minutes.pdf` — browser-compatible PDF version of the same 8-slide deck.
 - `docs/CardioWatch_AI_Live_Demo_and_Code_Walkthrough.mp4` — 90-second video demonstrating the application, alert scenario, FHIR mapping, and code integration.
+- `docs/CardioWatch_AI_Application_Demo_Stable.mp4` — stable 60-second completed-application demonstration.
+- `docs/CardioWatch_AI_Code_Walkthrough_Stable.mp4` — stable 60-second code walkthrough.
 
 ## Verification
 
