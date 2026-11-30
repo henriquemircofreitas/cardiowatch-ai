@@ -1,0 +1,8 @@
+{
+  "name": "cardiowatch-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Educational cardiovascular remote-monitoring demonstrator with synthetic wearable data.",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
