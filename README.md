@@ -56,10 +56,8 @@ docs/                   Final report and presentation materials
 - `docs/MODEL_CARD.md` — intended use, inputs, evaluation, limitations, and safeguards.
 - `docs/fhir-example.json` — readable FHIR R4 example for a live walkthrough.
 - `docs/CardioWatch_AI_Final_Report.pdf` and `.docx` — final report.
-- `docs/CardioWatch_AI_Final_Presentation_Enhanced.pptx` — enhanced 13-slide, 15–20 minute presentation deck.
 - `docs/CardioWatch_AI_Final_Report_8_Slides_13_Minutes.pptx` — final 8-slide deck timed for 13 minutes.
 - `docs/CardioWatch_AI_Final_Report_8_Slides_13_Minutes.pdf` — browser-compatible PDF version of the same 8-slide deck.
-- `docs/CardioWatch_AI_Live_Demo_and_Code_Walkthrough.mp4` — 90-second video demonstrating the application, alert scenario, FHIR mapping, and code integration.
 - `docs/CardioWatch_AI_Application_Demo_Stable.mp4` — stable 60-second completed-application demonstration.
 - `docs/CardioWatch_AI_Code_Walkthrough_Stable.mp4` — stable 60-second code walkthrough.
 
@@ -77,4 +75,4 @@ The dashboard reports a model-card example evaluation on a held-out *synthetic* 
 
 ## Team presentation readiness
 
-Each member should be ready to explain the full pathway, including why synthetic data was used, how the score is calculated, why FHIR resources are exported, and why a clinician must review every alert. The presenter notes in `docs/presentation-outline.md` provide a 15–20 minute flow.
+Each member should be ready to explain the full pathway, including why synthetic data was used, how the score is calculated, why FHIR resources are exported, and why a clinician must review every alert. Use `docs/LIVE_DEMO_RUNBOOK.md` for the class demonstration flow.
